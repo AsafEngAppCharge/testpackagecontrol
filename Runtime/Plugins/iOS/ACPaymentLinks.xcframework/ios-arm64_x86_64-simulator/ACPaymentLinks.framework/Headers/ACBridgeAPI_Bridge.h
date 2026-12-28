@@ -52,10 +52,6 @@ void ac_set_browser_mode(ac_browser_mode_t mode);
 /// value: -1 = nil, 0 = false, 1 = true
 void ac_set_portrait_orientation_lock(int value);
 
-/// Sets halfScreen (nullable bool).
-/// value: -1 = nil, 0 = false, 1 = true
-void ac_set_half_screen(int value);
-
 /// Sets isDebugModeEnabled (nullable bool).
 /// value: -1 = nil, 0 = false, 1 = true
 void ac_set_debug_mode_enabled(int value);

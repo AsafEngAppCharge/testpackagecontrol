@@ -40,16 +40,6 @@ import ObjectiveC.runtime
     @objc set
   }
   #endif
-  @nonobjc public static var halfScreen: Swift.Bool? {
-    get
-    set
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(halfScreen) public static var halfScreenObjC: Foundation.NSNumber? {
-    @objc get
-    @objc set
-  }
-  #endif
   @objc public static func initialize(configModel: ACPaymentLinks.ACConfigModel, delegate: any ACPaymentLinks.ACPaymentLinksDelegate)
   @objc public static func openCheckout(purchaseId: Swift.String, parsedUrl: Swift.String, customerId: Swift.String)
   @objc public static func handleDeepLink(_ url: Foundation.URL)

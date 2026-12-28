@@ -131,5 +131,4 @@ public class CheckoutSample : MonoBehaviour, ICheckoutPurchase
         if (_environmentText == null) Debug.LogWarning("[CheckoutSample] _environmentText is not assigned.");
         if (_loggerText == null) Debug.LogWarning("[CheckoutSample] _loggerText is not assigned.");
     }
-
 }

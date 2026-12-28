@@ -345,9 +345,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable s
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable portraitOrientationLock;)
 + (NSNumber * _Nullable)portraitOrientationLock SWIFT_WARN_UNUSED_RESULT;
 + (void)setPortraitOrientationLock:(NSNumber * _Nullable)newValue;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable halfScreen;)
-+ (NSNumber * _Nullable)halfScreen SWIFT_WARN_UNUSED_RESULT;
-+ (void)setHalfScreen:(NSNumber * _Nullable)newValue;
 /// Initializes the Appcharge Checkout SDK.
 /// The delegate must conform to <code>ACPaymentLinksDelegate</code> and is used to receive success, failure, or cancellation events during the purchase process.
 /// This function ensures that the SDK is initialized only once per runtime and avoids re-initialization.
@@ -849,9 +846,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable s
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable portraitOrientationLock;)
 + (NSNumber * _Nullable)portraitOrientationLock SWIFT_WARN_UNUSED_RESULT;
 + (void)setPortraitOrientationLock:(NSNumber * _Nullable)newValue;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NSNumber * _Nullable halfScreen;)
-+ (NSNumber * _Nullable)halfScreen SWIFT_WARN_UNUSED_RESULT;
-+ (void)setHalfScreen:(NSNumber * _Nullable)newValue;
 /// Initializes the Appcharge Checkout SDK.
 /// The delegate must conform to <code>ACPaymentLinksDelegate</code> and is used to receive success, failure, or cancellation events during the purchase process.
 /// This function ensures that the SDK is initialized only once per runtime and avoids re-initialization.

@@ -558,255 +558,6 @@
             ]
           },
           {
-            "kind": "Var",
-            "name": "halfScreen",
-            "printedName": "halfScreen",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.Bool?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvpZ",
-            "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvpZ",
-            "moduleName": "ACPaymentLinks",
-            "static": true,
-            "declAttributes": [
-              "HasInitialValue",
-              "Final",
-              "HasStorage",
-              "AccessControl",
-              "NonObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.Bool?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvgZ",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvgZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "implicit": true,
-                "declAttributes": [
-                  "Final"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.Bool?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvsZ",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvsZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "implicit": true,
-                "declAttributes": [
-                  "Final"
-                ],
-                "accessorKind": "set"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Modify",
-                "printedName": "Modify()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvMZ",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC10halfScreenSbSgvMZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "implicit": true,
-                "declAttributes": [
-                  "Final"
-                ],
-                "accessorKind": "_modify"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "halfScreenObjC",
-            "printedName": "halfScreenObjC",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Foundation.NSNumber?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NSNumber",
-                    "printedName": "Foundation.NSNumber",
-                    "usr": "c:objc(cs)NSNumber"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@ACPaymentLinks@objc(cs)ACBridgeAPI(cpy)halfScreen",
-            "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC14halfScreenObjCSo8NSNumberCSgvpZ",
-            "moduleName": "ACPaymentLinks",
-            "static": true,
-            "objc_name": "halfScreen",
-            "declAttributes": [
-              "Final",
-              "AccessControl",
-              "ObjC"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSNumber",
-                        "printedName": "Foundation.NSNumber",
-                        "usr": "c:objc(cs)NSNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@ACPaymentLinks@objc(cs)ACBridgeAPI(cm)halfScreen",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC14halfScreenObjCSo8NSNumberCSgvgZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "declAttributes": [
-                  "Final",
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSNumber",
-                        "printedName": "Foundation.NSNumber",
-                        "usr": "c:objc(cs)NSNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@ACPaymentLinks@objc(cs)ACBridgeAPI(cm)setHalfScreen:",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC14halfScreenObjCSo8NSNumberCSgvsZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "declAttributes": [
-                  "Final",
-                  "ObjC"
-                ],
-                "accessorKind": "set"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Modify",
-                "printedName": "Modify()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:14ACPaymentLinks11ACBridgeAPIC14halfScreenObjCSo8NSNumberCSgvMZ",
-                "mangledName": "$s14ACPaymentLinks11ACBridgeAPIC14halfScreenObjCSo8NSNumberCSgvMZ",
-                "moduleName": "ACPaymentLinks",
-                "static": true,
-                "implicit": true,
-                "declAttributes": [
-                  "Final"
-                ],
-                "accessorKind": "_modify"
-              }
-            ]
-          },
-          {
             "kind": "Function",
             "name": "initialize",
             "printedName": "initialize(configModel:delegate:)",
@@ -15381,14 +15132,14 @@
     {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Coordinators\/Extensions&Bridge\/HalfScreenPresentation.swift",
       "kind": "BooleanLiteral",
-      "offset": 242,
+      "offset": 227,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Coordinators\/Extensions&Bridge\/HalfScreenPresentation.swift",
       "kind": "IntegerLiteral",
-      "offset": 1689,
+      "offset": 1639,
       "length": 3,
       "value": "100"
     },
@@ -15512,23 +15263,9 @@
       "value": "false"
     },
     {
-      "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Coordinators\/InternalCheckoutCoordinator.swift",
-      "kind": "BooleanLiteral",
-      "offset": 352,
-      "length": 5,
-      "value": "false"
-    },
-    {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Coordinators\/MainCoordinator.swift",
       "kind": "BooleanLiteral",
       "offset": 502,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Coordinators\/MainCoordinator.swift",
-      "kind": "BooleanLiteral",
-      "offset": 534,
       "length": 5,
       "value": "false"
     },
@@ -16081,21 +15818,21 @@
     {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Implementation\/ACCheckoutController.swift",
       "kind": "BooleanLiteral",
-      "offset": 670,
+      "offset": 631,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Implementation\/ACCheckoutController.swift",
       "kind": "BooleanLiteral",
-      "offset": 12200,
+      "offset": 12161,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/asafenglander\/git\/ios-checkout-sdk\/ACPaymentLinks\/Implementation\/ACCheckoutController.swift",
       "kind": "BooleanLiteral",
-      "offset": 15987,
+      "offset": 15948,
       "length": 5,
       "value": "false"
     },
