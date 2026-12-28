@@ -1,201 +1,233 @@
-using System;
-using Appcharge.AppDirect.Config;
-using Appcharge.AppDirect.Interfaces;
-using Appcharge.AppDirect.Models;
+using Appcharge.PaymentLinks.Config;
+using Appcharge.PaymentLinks.Interfaces;
+using Appcharge.PaymentLinks.Models;
 using UnityEngine;
 
-namespace Appcharge.AppDirect.Platforms.Android
+namespace Appcharge.PaymentLinks.Platforms.Android
 {
-    public class AndroidPlatform : IAppDirectPlatform
-    {
-        private AndroidJavaObject _bridgeApi;
-        private AndroidJavaObject _mainActivity;
-        public IAppDirectCallback Callback { get; set; }
-        private CallbackProxy _callbackProxy;
+	public class AndroidPlatform : ICheckoutPlatform
+	{
+		private AndroidJavaObject _bridgeApi;
+		private AndroidJavaObject _mainActivity;
+		private AndroidErrorHandler _errorHandler;
+		public ICheckoutPurchase Callback { get; set; }
+		private CallbackProxy _callbackProxy;
+		private BrowserMode _browserMode = BrowserMode.Internal;
+		private bool _debugMode = false;
+		private bool _portraitOrientationLock = false;
+		private bool _halfScreen = false;
 
-        private void EnsureInitialized()
-        {
-            if (_bridgeApi != null && _mainActivity != null)
-                return;
+		private void EnsureInitialized()
+		{
+			if (_errorHandler == null)
+			{
+				_errorHandler = new AndroidErrorHandler();
+				_errorHandler.Initialize();
+			}
 
-            using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-            {
-                _mainActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
-                _bridgeApi = new AndroidJavaObject("com.appcharge.appdirect.api.BridgeAPI");
-            }
-        }
+			if (_bridgeApi != null && _mainActivity != null) 
+				return;
 
-        // Unity's player thread is not the Android main looper; ProcessLifecycleOwner.addObserver requires it.
-        private void RunOnAndroidUiThread(Action action)
-        {
-            EnsureInitialized();
-            if (_mainActivity == null || action == null)
-            {
-                Debug.LogError("Cannot run on Android UI thread.");
-                return;
-            }
+			using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+			{
+				_mainActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+				_bridgeApi = new AndroidJavaObject("com.appcharge.paymentlinks.BridgeAPI");
+			}
+		}
 
-            _mainActivity.Call("runOnUiThread", new AndroidJavaRunnable(action));
-        }
-
-        public void Initialize(string customerId, IAppDirectCallback callback)
-        {
-			AppDirectConfig editorConfig = ConfigUtility.GetConfig();
+		public void Init(ICheckoutPurchase callback)
+		{
+			AppchargeConfig editorConfig = ConfigUtility.GetConfig();
 			if (editorConfig == null)
 			{
 				Debug.LogError("AppchargeConfig not found.");
 				return;
 			}
 
-            Initialize(editorConfig.CheckoutPublicKey, customerId, editorConfig.Environment, callback);
-        }
+			_browserMode = editorConfig.BrowserMode;
+			_halfScreen = editorConfig.EnableHalfScreen;
+			Init(editorConfig.CheckoutPublicKey, editorConfig.Environment.ToString().ToLowerInvariant(), callback);
+		}
 
-        public void Initialize(string checkoutPublicKey, string customerId, AppDirectEnvironment environment, IAppDirectCallback callback)
-        {
-            EnsureInitialized();
+		public void Init(string checkoutToken, string environment, ICheckoutPurchase callback)
+		{
+			EnsureInitialized();
+			
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+			AppchargeConfig editorConfig = ConfigUtility.GetConfig();
+			if (editorConfig != null)
+			{
+				_browserMode = editorConfig.BrowserMode;
+				_halfScreen = editorConfig.EnableHalfScreen;
+			}
 
-            Callback = callback;
-            _callbackProxy ??= new CallbackProxy(this);
+			Callback = callback;
+			_callbackProxy ??= new CallbackProxy(this);
 
-            RunOnAndroidUiThread(() =>
-            {
-                using (var configJavaObject = ConfigModelConverter.ToAndroidJavaObject(checkoutPublicKey, customerId, environment))
-                {
-                    _bridgeApi.Call("initialize", _mainActivity, configJavaObject, _callbackProxy);
-                }
-            });
-        }
+			var configJavaObject = ConfigModelConverter.ToAndroidJavaObject(checkoutToken, environment);
+			_bridgeApi.Call("init", _mainActivity, configJavaObject, _callbackProxy);
+		}
 
-        public void CheckForUpdate()
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+		public void OpenCheckout(string purchaseId, string parsedUrl, string customerId)
+		{
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-            _bridgeApi.Call("checkForUpdate");
-        }
+			_bridgeApi.Call("openCheckout", purchaseId, parsedUrl, customerId);
+		}
 
-        public void Download()
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+		public string GetSdkVersion()
+		{
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return string.Empty;
+			}
 
-            _bridgeApi.Call("download");
-        }
+			return _bridgeApi.Call<string>("getSdkVersion");
+		}
 
-        public void Install()
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+		public void ConfigurePlatform(string property, object value)
+		{
+			if (property.Equals("browserMode") && value is BrowserMode)
+			{
+				SetBrowserMode((BrowserMode)value);
+			}
 
-            _bridgeApi.Call("install");
-        }
+			if (property.Equals("debugMode") && value is bool)
+			{
+				SetDebugMode((bool)value);
+			}
 
-        public void DownloadAndInstall()
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+			if (property.Equals("portraitOrientationLock") && value is bool)
+			{
+				SetPortraitOrientationLock((bool)value);
+			}
 
-            _bridgeApi.Call("downloadAndInstall");
-        }
+			if (property.Equals("setCheckoutServiceMode") && value is bool)
+			{
+				SetCheckoutServiceMode((bool)value);
+			}
 
-        public string GetSdkVersion()
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return string.Empty;
-            }
+			if (property.Equals("halfScreen") && value is bool)
+			{
+				SetHalfScreen((bool)value);
+			}
+		}
 
-            return _bridgeApi.Call<string>("getSdkVersion");
-        }
+		private void SetBrowserMode(BrowserMode mode)
+		{
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-        public void OnAppFocusChanged(bool hasFocus)
-        {
-            EnsureInitialized();
-            if (_bridgeApi == null)
-            {
-                Debug.LogError("BridgeAPI is not initialized.");
-                return;
-            }
+			_browserMode = mode;
+			string modeString = mode.ToString().ToLowerInvariant();
+			_bridgeApi.Call<string>("setBrowserMode", modeString);
+		}
 
-            _bridgeApi.Call("onAppFocusChanged", hasFocus);
-        }
+		private void SetDebugMode(bool debugMode) {
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-        public void ConfigurePlatform(string property, object value)
-        {
-        }
+			_debugMode = debugMode;
+			_bridgeApi.Call<bool>("setDebugMode", debugMode);
+		}
 
-        private class CallbackProxy : AndroidJavaProxy
-        {
-            private readonly AndroidPlatform _platform;
+		private void SetPortraitOrientationLock(bool portraitOrientationLock) {
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-            public CallbackProxy(AndroidPlatform platform) : base("com.appcharge.appdirect.api.callback.AppDirectCallback")
-            {
-                _platform = platform;
-            }
+			_portraitOrientationLock = portraitOrientationLock;
+			_bridgeApi.Call<bool>("setPortraitOrientationLock", portraitOrientationLock);
+		}
 
-            public void onInitialized()
-            {
-                _platform.Callback?.OnInitialized();
-            }
+		private void SetCheckoutServiceMode(bool checkoutServiceMode) {
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-            public void onUpdateCheckCompleted(AndroidJavaObject info)
-            {
-                _platform.Callback?.OnUpdateCheckCompleted(UpdateInfoConverter.ToUpdateInfo(info));
-            }
+			_bridgeApi.Call<bool>("setCheckoutServiceMode", checkoutServiceMode);
+		}
 
-            public void onDownloadStarted()
-            {
-                _platform.Callback?.OnDownloadStarted();
-            }
+		private void SetHalfScreen(bool halfScreen) {
+			EnsureInitialized();
+			if (_bridgeApi == null)
+			{
+				Debug.LogError("BridgeAPI is not initialized.");
+				return;
+			}
 
-            public void onDownloadProgress(float progress)
-            {
-                _platform.Callback?.OnDownloadProgress(progress);
-            }
+			_halfScreen = halfScreen;
+			_bridgeApi.Call<bool>("setHalfScreen", halfScreen);
+		}
 
-            public void onDownloadCompleted()
-            {
-                _platform.Callback?.OnDownloadCompleted();
-            }
+		public void OnInitialized()
+		{
+			SetBrowserMode(_browserMode);
+			SetDebugMode(_debugMode);
+			SetPortraitOrientationLock(_portraitOrientationLock);
+			SetHalfScreen(_halfScreen);
+		}
 
-            public void onInstallationSuccess()
-            {
-                _platform.Callback?.OnInstallationSuccess();
-            }
+		private class CallbackProxy : AndroidJavaProxy
+		{
+			private readonly AndroidPlatform _platform;
 
-            public void onUpdateInstallationFallback()
-            {
-                _platform.Callback?.OnUpdateInstallationFallback();
-            }
+			public CallbackProxy(AndroidPlatform platform) : base("com.appcharge.paymentlinks.interfaces.ICheckoutPurchase")
+			{
+				_platform = platform;
+			}
 
-            public void onError(int errorCode)
-            {
-                _platform.Callback?.OnError(errorCode);
-            }
-        }
-    }
+			public void onInitialized()
+			{
+				_platform.Callback?.OnInitialized();
+				_platform.OnInitialized();
+			}
+
+			public void onInitializeFailed(AndroidJavaObject errorMessage)
+			{
+				_platform.Callback?.OnInitializeFailed(ErrorMessageConverter.ToErrorMessage(errorMessage));
+			}
+
+			public void onPurchaseSuccess(AndroidJavaObject orderResponse)
+			{
+				_platform.Callback?.OnPurchaseSuccess(OrderResponseModelConverter.ToOrderResponseModel(orderResponse));
+			}
+
+			public void onPurchaseFailed(AndroidJavaObject errorMessage, AndroidJavaObject orderResponse)
+			{
+				_platform.Callback?.OnPurchaseFailed(ErrorMessageConverter.ToErrorMessage(errorMessage), OrderResponseModelConverter.ToOrderResponseModel(orderResponse));
+			}
+
+			public void onPurchaseCanceled(AndroidJavaObject errorMessage, AndroidJavaObject orderResponse)
+			{
+				_platform.Callback?.OnPurchaseCanceled(ErrorMessageConverter.ToErrorMessage(errorMessage), OrderResponseModelConverter.ToOrderResponseModel(orderResponse));
+			}
+		}
+	}
 }

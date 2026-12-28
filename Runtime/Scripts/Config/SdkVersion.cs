@@ -1,8 +1,8 @@
-namespace Appcharge.AppDirect.Config
+namespace Appcharge.PaymentLinks.Config
 {
-    /// <summary>Unity package version. Synced from package.json at prebuild.</summary>
+    /// <summary>Unity SDK version. Synced from package.json at prebuild (keep package.json as source of truth).</summary>
     public static class SdkVersion
     {
-        public const string UnitySdkVersion = "1.0.0";
+        public const string UnitySdkVersion = "3.0.0";
     }
 }

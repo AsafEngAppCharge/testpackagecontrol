@@ -1,21 +1,37 @@
-using Appcharge.AppDirect.Editor;
+using Appcharge.PaymentLinks.Editor;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEngine;
 
-namespace Appcharge.AppDirect.PackageEditor
+public class AndroidPostProcess : IPreprocessBuildWithReport
 {
-    public sealed class AndroidPostProcess : IPreprocessBuildWithReport
+    #region Variables
+    public int callbackOrder => 0;
+    public static AndroidPostProcess Instance { get; private set; }
+    private AppchargePrebuildEditor _appchargePrebuildEditor;
+    #endregion
+
+    #region Constructor 
+    public AndroidPostProcess()
     {
-        public int callbackOrder => 1;
-
-        public void OnPreprocessBuild(BuildReport report)
+        if (Instance == null)
         {
-            if (report.summary.platform != BuildTarget.Android)
-                return;
+            Instance = this;
+        }
+    }
+    #endregion
 
-            new AppDirectPrebuildEditor().OnPreprocessBuild();
+    #region Reporters
+    public void OnPreprocessBuild(BuildReport report)
+    {
+        _appchargePrebuildEditor = new AppchargePrebuildEditor();
+        
+        if (report.summary.platform == BuildTarget.Android)
+        {
+            _appchargePrebuildEditor.OnPreprocessBuild();
             AssetDatabase.Refresh();
         }
     }
+    #endregion
 }

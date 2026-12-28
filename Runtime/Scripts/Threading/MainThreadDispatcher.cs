@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
-namespace Appcharge.AppDirect.Threading
-{
-    public class MainThreadDispatcher : MonoBehaviour
-    {
+namespace Appcharge.PaymentLinks.Threading {
+    public class MainThreadDispatcher : MonoBehaviour {
         private static MainThreadDispatcher _instance;
         private static int _mainThreadId;
         private static readonly Queue<Action> _queue = new Queue<Action>();
@@ -18,10 +16,8 @@ namespace Appcharge.AppDirect.Threading
 
         private const string LogTag = "[Appcharge MainThread]";
 
-        public static void EnsureGameObjectExists()
-        {
-            if (_instance != null || !IsMainThread())
-            {
+        public static void EnsureGameObjectExists() {
+            if (_instance != null || !IsMainThread()) {
                 return;
             }
 
@@ -32,22 +28,18 @@ namespace Appcharge.AppDirect.Threading
             LogDebug("EnsureGameObjectExists: dispatcher GameObject created");
         }
 
-        public static void Run(Action action)
-        {
-            if (action == null)
-            {
+        public static void Run(Action action) {
+            if (action == null) {
                 return;
             }
 
-            if (!Enabled)
-            {
+            if (!Enabled) {
                 LogDebug("Run: dispatcher disabled, executing inline");
                 action();
                 return;
             }
 
-            if (IsMainThread())
-            {
+            if (IsMainThread()) {
                 LogDebug("Run: on main thread, executing inline");
                 action();
                 return;
@@ -55,36 +47,29 @@ namespace Appcharge.AppDirect.Threading
 
             LogDebug("Run: off main thread, enqueueing");
             EnsureGameObjectExists();
-            lock (_lock)
-            {
+            lock (_lock) {
                 _queue.Enqueue(action);
             }
         }
 
-        public static void RunSync(Action action)
-        {
-            RunSync<object>(() =>
-            {
+        public static void RunSync(Action action) {
+            RunSync<object>(() => {
                 action();
                 return null;
             });
         }
 
-        public static T RunSync<T>(Func<T> func)
-        {
-            if (func == null)
-            {
+        public static T RunSync<T>(Func<T> func) {
+            if (func == null) {
                 return default;
             }
 
-            if (!Enabled)
-            {
+            if (!Enabled) {
                 LogDebug("RunSync: dispatcher disabled, executing inline");
                 return func();
             }
 
-            if (IsMainThread())
-            {
+            if (IsMainThread()) {
                 LogDebug("RunSync: on main thread, executing inline");
                 return func();
             }
@@ -95,21 +80,14 @@ namespace Appcharge.AppDirect.Threading
             T result = default;
             Exception caught = null;
             var waitHandle = new ManualResetEventSlim(false);
-            lock (_lock)
-            {
-                _queue.Enqueue(() =>
-                {
-                    try
-                    {
+            lock (_lock) {
+                _queue.Enqueue(() => {
+                    try {
                         LogDebug("RunSync: executing queued work on main thread");
                         result = func();
-                    }
-                    catch (Exception ex)
-                    {
+                    } catch (Exception ex) {
                         caught = ex;
-                    }
-                    finally
-                    {
+                    } finally {
                         waitHandle.Set();
                     }
                 });
@@ -118,38 +96,29 @@ namespace Appcharge.AppDirect.Threading
             waitHandle.Wait();
             waitHandle.Dispose();
 
-            if (caught != null)
-            {
+            if (caught != null) {
                 throw caught;
             }
 
             return result;
         }
 
-        private void Update()
-        {
-            lock (_lock)
-            {
-                while (_queue.Count > 0)
-                {
+        private void Update() {
+            lock (_lock) {
+                while (_queue.Count > 0) {
                     _pendingActions.Add(_queue.Dequeue());
                 }
             }
 
-            if (_pendingActions.Count > 0)
-            {
+            if (_pendingActions.Count > 0) {
                 LogDebug($"Update: draining {_pendingActions.Count} queued action(s) on main thread");
             }
 
-            for (int i = 0; i < _pendingActions.Count; i++)
-            {
-                try
-                {
+            for (int i = 0; i < _pendingActions.Count; i++) {
+                try {
                     LogDebug($"Update: executing queued action {_pendingActions.Count - i} remaining");
                     _pendingActions[i]?.Invoke();
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     Debug.LogException(ex);
                 }
             }
@@ -158,22 +127,18 @@ namespace Appcharge.AppDirect.Threading
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void InitializeMainThread()
-        {
+        private static void InitializeMainThread() {
             _mainThreadId = Thread.CurrentThread.ManagedThreadId;
             LogDebug("InitializeMainThread: main thread id captured");
             EnsureGameObjectExists();
         }
 
-        private static bool IsMainThread()
-        {
+        private static bool IsMainThread() {
             return Thread.CurrentThread.ManagedThreadId == _mainThreadId;
         }
 
-        private static void LogDebug(string message)
-        {
-            if (!DebugLogging)
-            {
+        private static void LogDebug(string message) {
+            if (!DebugLogging) {
                 return;
             }
 
